@@ -1,0 +1,22 @@
+﻿@model ElectronicLibraryAdmin.Models.Role
+
+@{
+    ViewData["Title"] = "Role Details";
+}
+
+<h1>Role Details</h1>
+
+<div>
+    <h4>Role</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">User</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.User.Name)</dd>
+        <dt class="col-sm-2">Permissions</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Permissions)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.IdRole">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

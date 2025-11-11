@@ -1,0 +1,38 @@
+﻿@model IEnumerable<ElectronicLibraryAdmin.Models.Review>
+
+@{
+    ViewData["Title"] = "Reviews";
+}
+
+<h1>Reviews</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.User.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Book.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.Rating)</td>
+                <td>@Html.DisplayFor(modelItem => item.Comment)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdReview">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.IdReview">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdReview">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,90 @@
+﻿@model ElectronicLibraryAdmin.Models.Book
+
+@{
+    ViewData["Title"] = "Create Book";
+}
+
+<h1>Create Book</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="Title" class="control-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Annotation" class="control-label"></label>
+        <textarea asp-for="Annotation" class="form-control"></textarea>
+        <span asp-validation-for="Annotation" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Rating" class="control-label"></label>
+        <input asp-for="Rating" class="form-control" />
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="WritingDate" class="control-label"></label>
+        <input asp-for="WritingDate" class="form-control" type="date" />
+        <span asp-validation-for="WritingDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="NumberOfPages" class="control-label"></label>
+        <input asp-for="NumberOfPages" class="form-control" />
+        <span asp-validation-for="NumberOfPages" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="AgeLimit" class="control-label"></label>
+        <input asp-for="AgeLimit" class="form-control" />
+        <span asp-validation-for="AgeLimit" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="AuthorId" class="control-label"></label>
+        <select asp-for="AuthorId" class="form-control">
+            @foreach (var author in ViewBag.Authors)
+            {
+                <option value="@author.IdAuthor">@author.FirstName @author.LastName</option>
+            }
+        </select>
+        <span asp-validation-for="AuthorId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="GenreId" class="control-label"></label>
+        <select asp-for="GenreId" class="form-control">
+            @foreach (var genre in ViewBag.Genres)
+            {
+                <option value="@genre.IdGenre">@genre.Name</option>
+            }
+        </select>
+        <span asp-validation-for="GenreId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CategoryId" class="control-label"></label>
+        <select asp-for="CategoryId" class="form-control">
+            @foreach (var category in ViewBag.Categories)
+            {
+                <option value="@category.IdCategory">@category.Name</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PublisherId" class="control-label"></label>
+        <select asp-for="PublisherId" class="form-control">
+            @foreach (var publisher in ViewBag.Publishers)
+            {
+                <option value="@publisher.IdPublisher">@publisher.Name</option>
+            }
+        </select>
+        <span asp-validation-for="PublisherId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
